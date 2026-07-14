@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메뉴 - Mellow Yard Coffee</title>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="list.css" />
+</head>
+<body class="subpage-with-gnb subpage-with-ambient">
+  <div class="page-ambient" aria-hidden="true">
+    <span class="ambient-wave ambient-wave-a"></span>
+    <span class="ambient-wave ambient-wave-b"></span>
+    <span class="ambient-wave ambient-wave-c"></span>
+    <span class="ambient-shimmer"></span>
+  </div>
+  <header class="site-header site-header-subpage">
+    <a class="brand-mark" href="../index.html" aria-label="Mellow Yard Coffee 홈">
+      <span class="brand-symbol" aria-hidden="true">MY</span>
+      <span>
+        <strong>Mellow Yard</strong>
+        <small>Specialty Coffee</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="../index.html">Home</a>
+      <a class="site-nav-link active" href="./list.html" aria-current="page">Menu</a>
+      <a class="site-nav-link" href="../orders/list.html">Orders</a>
+      <a class="site-nav-link" href="../my/index.html">My</a>
+    </nav>
+
+    <a href="../basket/list.html" class="cart-link" aria-label="장바구니">
+      <span aria-hidden="true">Basket</span>
+      <span class="cart-badge" data-cart-badge hidden>0</span>
+    </a>
+  </header>
+
+  <header class="page-header">
+    <a href="../index.html" class="icon-btn" aria-label="홈으로">‹</a>
+    <a class="header-brand" href="../index.html">
+      <strong>Mellow Yard</strong>
+      <span>Menu</span>
+    </a>
+    <span class="icon-btn page-header-spacer" aria-hidden="true"></span>
+  </header>
+
+  <main class="menu-page container">
+    <section class="menu-hero" aria-labelledby="menuTitle">
+      <p class="section-kicker">Order your cup</p>
+      <h1 id="menuTitle">오늘 마실 커피를 빠르게 고르세요</h1>
+      <p>검색, 카테고리, 정렬로 원하는 메뉴를 찾고 바로 장바구니에 담을 수 있습니다.</p>
+    </section>
+
+    <section class="control-panel" aria-label="메뉴 검색과 필터">
+      <label class="search-field" for="searchInput">
+        <span>검색</span>
+        <input id="searchInput" type="search" placeholder="메뉴명 또는 설명 검색" autocomplete="off" />
+      </label>
+
+      <label class="sort-field" for="sortSelect">
+        <span>정렬</span>
+        <select id="sortSelect">
+          <option value="featured">추천순</option>
+          <option value="price-low">낮은 가격순</option>
+          <option value="price-high">높은 가격순</option>
+          <option value="name">이름순</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="category-tabs" id="categoryTabs" aria-label="카테고리"></div>
+
+    <section class="recommend-section" aria-labelledby="recommendTitle">
+      <div class="section-heading">
+        <p class="section-kicker">Recommended</p>
+        <h2 id="recommendTitle">처음이라면 이 메뉴부터</h2>
+      </div>
+      <div class="recommend-strip" id="recommendMenuList"></div>
+    </section>
+
+    <section class="menu-results" aria-labelledby="resultTitle">
+      <div class="result-header">
+        <div>
+          <p class="section-kicker">Menu board</p>
+          <h2 id="resultTitle">전체 메뉴</h2>
+        </div>
+        <p id="resultText" class="result-count">총 0개</p>
+      </div>
+      <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <p class="cart-feedback" id="cartFeedback" role="status" aria-live="polite"></p>
+
+  <nav class="mobile-nav glass" aria-label="모바일 주요 메뉴">
+    <a href="../index.html">Home</a>
+    <a class="active" href="./list.html" aria-current="page">Menu</a>
+    <a href="../orders/list.html">Orders</a>
+    <a href="../my/index.html">My</a>
+  </nav>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="list.js"></script>
+</body>
+</html>

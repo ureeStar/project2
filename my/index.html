@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 - 카페 앱</title>
+  <script>
+    (() => {
+      const path = location.pathname;
+      const baseUrl = path.endsWith("/") || path.endsWith(".html")
+        ? new URL("./", location.href)
+        : new URL(`${path}/`, location.origin);
+      const base = document.createElement("base");
+      base.href = baseUrl.href;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body class="subpage-with-gnb subpage-with-ambient">
+  <div class="page-ambient" aria-hidden="true">
+    <span class="ambient-wave ambient-wave-a"></span>
+    <span class="ambient-wave ambient-wave-b"></span>
+    <span class="ambient-wave ambient-wave-c"></span>
+    <span class="ambient-shimmer"></span>
+  </div>
+  <header class="site-header site-header-subpage">
+    <a class="brand-mark" href="../index.html" aria-label="Mellow Yard Coffee 홈">
+      <span class="brand-symbol" aria-hidden="true">MY</span>
+      <span>
+        <strong>Mellow Yard</strong>
+        <small>Specialty Coffee</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a class="site-nav-link" href="../index.html">Home</a>
+      <a class="site-nav-link" href="../menus/list.html">Menu</a>
+      <a class="site-nav-link" href="../orders/list.html">Orders</a>
+      <a class="site-nav-link active" href="./index.html" aria-current="page">My</a>
+    </nav>
+
+    <a href="../basket/list.html" class="cart-link" aria-label="장바구니">
+      <span aria-hidden="true">Basket</span>
+      <span class="cart-badge" data-cart-badge hidden>0</span>
+    </a>
+  </header>
+
+  <header class="page-header glass">
+    <a href="../index.html" class="icon-btn" aria-label="홈으로 이동">←</a>
+    <h1>마이페이지</h1>
+    <span class="icon-btn page-header-spacer" aria-hidden="true"></span>
+  </header>
+
+  <main class="container">
+    <section class="welcome-card glass">
+      <div class="welcome-copy">
+        <p class="welcome-eyebrow">Warm Minimal Specialty Cafe</p>
+        <h2 class="welcome-title">반가워요, 오늘도 좋은 커피를 준비해둘게요.</h2>
+        <p class="welcome-text">최근 주문과 스탬프, 자주 쓰는 메뉴 이동을 한 번에 확인할 수 있습니다.</p>
+      </div>
+      <div class="welcome-aside">
+        <div class="profile-avatar">C</div>
+        <div class="profile-meta">
+          <p class="profile-name">게스트님</p>
+          <p class="profile-desc">취향에 맞는 커피 루틴을 이어가보세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary-grid" aria-label="요약 정보">
+      <article class="summary-card glass">
+        <span class="summary-label">장바구니</span>
+        <strong class="summary-value" id="cartCount">0개</strong>
+        <span class="summary-subtext" id="cartPrice">0원</span>
+      </article>
+      <article class="summary-card glass">
+        <span class="summary-label">보유 스탬프</span>
+        <strong class="summary-value" id="stampCount">0개</strong>
+        <span class="summary-subtext" id="stampMessage">다음 리워드까지 12개</span>
+      </article>
+    </section>
+
+    <section class="recent-order glass" aria-labelledby="recentOrderTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">Recent Order</p>
+          <h2 class="section-title" id="recentOrderTitle">최근 주문</h2>
+        </div>
+        <a class="section-link" href="../orders/list.html">전체 보기</a>
+      </div>
+      <div id="recentOrderCard"></div>
+    </section>
+
+    <section class="stamp-section glass" aria-labelledby="stampTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">Loyalty</p>
+          <h2 class="section-title" id="stampTitle">스탬프</h2>
+        </div>
+      </div>
+      <div class="stamp-grid" id="stampGrid" aria-label="스탬프 현황"></div>
+    </section>
+
+    <section class="quick-actions" aria-labelledby="quickActionTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">Quick Access</p>
+          <h2 class="section-title" id="quickActionTitle">바로가기</h2>
+        </div>
+      </div>
+      <div class="action-grid">
+        <a href="../orders/list.html" class="action-card glass">
+          <span class="action-icon">☕</span>
+          <span class="action-title">주문 바로가기</span>
+          <span class="action-text">현재 주문 상태와 지난 주문을 확인합니다.</span>
+        </a>
+        <a href="../basket/list.html" class="action-card glass">
+          <span class="action-icon">🛒</span>
+          <span class="action-title">장바구니 바로가기</span>
+          <span class="action-text">담아둔 메뉴와 결제 예정 금액을 확인합니다.</span>
+        </a>
+        <a href="../wishlist/index.html" class="action-card glass">
+          <span class="action-icon">♡</span>
+          <span class="action-title">찜 목록</span>
+          <span class="action-text">다시 보고 싶은 메뉴를 모아 확인합니다.</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="settings-section" aria-labelledby="settingsTitle">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">Settings</p>
+          <h2 class="section-title" id="settingsTitle">설정</h2>
+        </div>
+      </div>
+      <nav class="settings-list">
+        <button class="settings-item glass" type="button" data-info="notice">
+          <span class="settings-icon">⌁</span>
+          <span class="settings-label">공지사항</span>
+          <span class="settings-arrow">→</span>
+        </button>
+        <button class="settings-item glass" type="button" data-info="faq">
+          <span class="settings-icon">?</span>
+          <span class="settings-label">자주 묻는 질문</span>
+          <span class="settings-arrow">→</span>
+        </button>
+        <button class="settings-item glass" type="button" data-info="terms">
+          <span class="settings-icon">□</span>
+          <span class="settings-label">이용약관 및 정책</span>
+          <span class="settings-arrow">→</span>
+        </button>
+        <button class="settings-item glass" type="button" id="authActionBtn">
+          <span class="settings-icon">MY</span>
+          <span class="settings-label" id="authActionLabel">로그인</span>
+          <span class="settings-arrow">→</span>
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <nav class="mobile-nav glass" aria-label="모바일 주요 메뉴">
+    <a href="../index.html">Home</a>
+    <a href="../menus/list.html">Menu</a>
+    <a href="../orders/list.html">Orders</a>
+    <a class="active" href="./index.html" aria-current="page">My</a>
+  </nav>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="index.js"></script>
+</body>
+</html>
