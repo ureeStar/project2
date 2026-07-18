@@ -278,7 +278,7 @@ function renderRecommendedMenus() {
   return menus
     .map(
       (menu) => `
-        <a class="recommend-card" href="detail.html?id=${encodeURIComponent(menu.id)}">
+        <a class="recommend-card" href="/menus/detail?id=${encodeURIComponent(menu.id)}">
           <img src="${escapeHTML(getMenuImage(menu))}" alt="${escapeHTML(menu.name)}" loading="lazy" />
           <span>${escapeHTML(getCategoryLabel(menu.categoryId))}</span>
           <strong>${escapeHTML(menu.name)}</strong>

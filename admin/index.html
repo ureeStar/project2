@@ -3,21 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/admin/" />
     <title>관리자 - 대시보드</title>
-    <script>
-      (() => {
-        const path = location.pathname;
-        const baseUrl = path.endsWith("/") || path.endsWith(".html")
-          ? new URL("./", location.href)
-          : new URL(`${path}/`, location.origin);
-        const base = document.createElement("base");
-        base.href = baseUrl.href;
-        document.head.appendChild(base);
-      })();
-    </script>
-    <link rel="stylesheet" href="../css/variables.css" />
-    <link rel="stylesheet" href="./index.css" />
-    <link rel="stylesheet" href="./layout.css" />
+    <link rel="stylesheet" href="/css/variables.css" />
+    <link rel="stylesheet" href="/admin/index.css" />
+    <link rel="stylesheet" href="/admin/layout.css" />
   </head>
   <body>
     <div class="page-shell admin-shell">
@@ -97,8 +87,8 @@
       </div>
     </div>
 
-    <script src="../js/data.js"></script>
-    <script src="../js/utils.js"></script>
-    <script src="./index.js"></script>
+    <script src="/js/data.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/admin/index.js"></script>
   </body>
 </html>

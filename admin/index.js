@@ -27,7 +27,7 @@ function renderRecentOrders() {
   listEl.innerHTML = orders
     .map(
       (order) => `
-        <a class="order-card" href="./orders/detail.html?id=${encodeURIComponent(order.id)}">
+        <a class="order-card" href="/admin/orders/detail?id=${encodeURIComponent(order.id)}">
           <div class="order-card-top">
             <span class="order-card-id">${order.id}</span>
             <span class="order-status ${getStatusClass(order.status)}">${order.status}</span>

@@ -3,6 +3,29 @@ const editLink = document.getElementById("editLink");
 const params = new URLSearchParams(window.location.search);
 const orderId = params.get("id");
 
+function loadScriptOnce(src) {
+  if ([...document.scripts].some((script) => script.src.includes(src))) return;
+
+  const script = document.createElement("script");
+  script.src = `${src}?v=routefix-20260718`;
+  document.body.appendChild(script);
+}
+
+function recoverMisroutedAdminOrderPage() {
+  const path = window.location.pathname;
+
+  if (path.includes("/orders/detail") && !path.includes("/admin/") && document.getElementById("orderDetail")) {
+    loadScriptOnce("/orders/detail.js");
+    return true;
+  }
+
+  return false;
+}
+
+if (!content || !editLink) {
+  recoverMisroutedAdminOrderPage();
+} else {
+
 function getStatusMeta(status) {
   if (status === "완료") {
     return {
@@ -38,7 +61,7 @@ function renderEmpty() {
 }
 
 function renderDetail(order) {
-  editLink.href = `./edit.html?id=${encodeURIComponent(order.id)}`;
+  editLink.href = `/admin/orders/edit?id=${encodeURIComponent(order.id)}`;
   const statusMeta = getStatusMeta(order.status);
 
   const itemRows = order.items
@@ -108,4 +131,6 @@ if (!order) {
   renderEmpty();
 } else {
   renderDetail(order);
+}
+
 }
