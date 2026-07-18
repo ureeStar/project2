@@ -61,7 +61,7 @@ function renderEmpty() {
 }
 
 function renderDetail(order) {
-  editLink.href = `/admin/orders/edit?id=${encodeURIComponent(order.id)}`;
+  editLink.href = `./edit.html?id=${encodeURIComponent(order.id)}`;
   const statusMeta = getStatusMeta(order.status);
 
   const itemRows = order.items

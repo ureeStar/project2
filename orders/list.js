@@ -128,7 +128,7 @@ function renderOrderList() {
       const statusMeta = getDisplayStatusMeta(order.status);
 
       return `
-        <a class="order-card glass" href="/orders/detail?id=${encodeURIComponent(order.id)}">
+        <a class="order-card glass" href="./detail.html?id=${encodeURIComponent(order.id)}">
           <div class="order-card-top">
             <div class="order-card-headline">
               <span class="order-card-id">${order.id}</span>

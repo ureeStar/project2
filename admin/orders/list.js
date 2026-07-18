@@ -175,8 +175,8 @@ function renderList() {
           <div class="order-card-footer">
             <span class="order-card-total">${formatPrice(getOrderTotalPrice(order))}</span>
             <div class="action-group">
-              <a class="action-button" href="/admin/orders/detail?id=${encodeURIComponent(order.id)}">상세 보기</a>
-              <a class="action-button" href="/admin/orders/edit?id=${encodeURIComponent(order.id)}">상태 수정</a>
+              <a class="action-button" href="./detail.html?id=${encodeURIComponent(order.id)}">상세 보기</a>
+              <a class="action-button" href="./edit.html?id=${encodeURIComponent(order.id)}">상태 수정</a>
               ${
                 nextStatus
                   ? `<button class="action-button" type="button" data-action="advance" data-id="${order.id}">${nextStatus}로 변경</button>`

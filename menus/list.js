@@ -152,7 +152,7 @@ function renderRecommendations() {
 function renderRecommendCard(menu) {
   return `
     <article class="recommend-card">
-      <a href="/menus/detail?id=${encodeURIComponent(menu.id)}">
+      <a href="./detail.html?id=${encodeURIComponent(menu.id)}">
         <img src="${escapeHTML(getMenuImage(menu))}" alt="${escapeHTML(menu.name)}" loading="lazy" />
         <span>
           <strong>${escapeHTML(menu.name)}</strong>
@@ -205,7 +205,7 @@ function renderMenuCard(menu) {
 
   return `
     <article class="menu-card${soldOut ? " sold-out" : ""}">
-      <a class="menu-card-link" href="/menus/detail?id=${encodeURIComponent(menu.id)}">
+      <a class="menu-card-link" href="./detail.html?id=${encodeURIComponent(menu.id)}">
         <div class="menu-card-image">
           <button
             class="wishlist-button${isWishlisted(menu.id) ? " is-active" : ""}"

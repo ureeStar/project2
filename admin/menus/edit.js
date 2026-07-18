@@ -44,7 +44,7 @@ function renderEmpty() {
 }
 
 function renderForm(menu) {
-  detailLink.href = `/admin/menus/detail?id=${encodeURIComponent(menu.id)}`;
+  detailLink.href = `./detail.html?id=${encodeURIComponent(menu.id)}`;
 
   const categoryOptions = getCategories()
     .map(
@@ -229,11 +229,11 @@ function renderForm(menu) {
     }
 
     const updatedMenu = updateMenu(menu.id, payload);
-    window.location.href = `/admin/menus/detail?id=${encodeURIComponent(updatedMenu.id)}`;
+    window.location.href = `./detail.html?id=${encodeURIComponent(updatedMenu.id)}`;
   });
 
   cancelButton.addEventListener("click", () => {
-    window.location.href = `/admin/menus/detail?id=${encodeURIComponent(menu.id)}`;
+    window.location.href = `./detail.html?id=${encodeURIComponent(menu.id)}`;
   });
 }
 
