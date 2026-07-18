@@ -254,6 +254,19 @@ function getSeedMenus() {
   return MENUS.map((menu) => normalizeMenu({ ...menu }));
 }
 
+function mergeMenusWithSeeds(storedMenus) {
+  const menuMap = new Map(getSeedMenus().map((menu) => [String(menu.id), menu]));
+
+  storedMenus
+    .map((menu) => normalizeMenu(menu))
+    .filter((menu) => menu.id)
+    .forEach((menu) => {
+      menuMap.set(String(menu.id), menu);
+    });
+
+  return [...menuMap.values()];
+}
+
 function getAllMenus() {
   const raw = localStorage.getItem(MENU_STORAGE_KEY);
 
@@ -268,7 +281,9 @@ function getAllMenus() {
     if (!Array.isArray(parsed)) {
       throw new Error("Invalid menu data");
     }
-    return parsed.map((menu) => normalizeMenu(menu));
+    const menus = mergeMenusWithSeeds(parsed);
+    localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(menus));
+    return menus;
   } catch {
     const seedMenus = getSeedMenus();
     localStorage.setItem(MENU_STORAGE_KEY, JSON.stringify(seedMenus));
@@ -357,7 +372,8 @@ function getCategoryById(categoryId) {
 }
 
 function getMenuById(menuId) {
-  return getAllMenus().find((menu) => menu.id === menuId) || null;
+  const targetId = String(menuId ?? "");
+  return getAllMenus().find((menu) => String(menu.id ?? "") === targetId) || null;
 }
 
 function getMenusByCategory(categoryId) {
@@ -399,9 +415,45 @@ const ORDER_SEED = [
   },
 ];
 
+function normalizeOrderItem(item = {}) {
+  return {
+    ...item,
+    menuId: String(item.menuId ?? ""),
+    quantity: Math.max(1, Number(item.quantity) || 1),
+  };
+}
+
+function normalizeOrder(order = {}) {
+  return {
+    ...order,
+    id: String(order.id ?? ""),
+    createdAt: order.createdAt || new Date().toISOString(),
+    status: order.status || ORDER_STATUSES[0],
+    userId: order.userId || null,
+    items: Array.isArray(order.items) ? order.items.map(normalizeOrderItem).filter((item) => item.menuId) : [],
+  };
+}
+
+function getSeedOrders() {
+  return ORDER_SEED.map((order) => normalizeOrder({ ...order }));
+}
+
+function mergeOrdersWithSeeds(storedOrders) {
+  const orderMap = new Map(getSeedOrders().map((order) => [String(order.id), order]));
+
+  storedOrders
+    .map(normalizeOrder)
+    .filter((order) => order.id)
+    .forEach((order) => {
+      orderMap.set(String(order.id), order);
+    });
+
+  return [...orderMap.values()];
+}
+
 function seedOrdersIfEmpty() {
   if (localStorage.getItem(ORDERS_STORAGE_KEY) === null) {
-    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ORDER_SEED));
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(getSeedOrders()));
   }
 }
 
@@ -414,22 +466,25 @@ function getOrders() {
     if (!Array.isArray(parsed)) {
       return [];
     }
-    return parsed.map((order) => ({
-      ...order,
-      userId: order.userId || null,
-    }));
+    const orders = mergeOrdersWithSeeds(parsed);
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
+    return orders;
   } catch {
-    return [];
+    const seedOrders = getSeedOrders();
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(seedOrders));
+    return seedOrders;
   }
 }
 
 function saveOrders(orders) {
-  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-  return orders;
+  const normalizedOrders = Array.isArray(orders) ? orders.map(normalizeOrder).filter((order) => order.id) : [];
+  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(normalizedOrders));
+  return normalizedOrders;
 }
 
 function getOrderById(orderId) {
-  return getOrders().find((order) => order.id === orderId) || null;
+  const targetId = String(orderId ?? "");
+  return getOrders().find((order) => String(order.id ?? "") === targetId) || null;
 }
 
 function getOrdersByUserId(userId) {
@@ -441,7 +496,8 @@ function getOrdersByUserId(userId) {
 }
 
 function getOrderTotalPrice(order) {
-  return order.items.reduce((total, item) => {
+  const items = Array.isArray(order?.items) ? order.items : [];
+  return items.reduce((total, item) => {
     const menu = getMenuById(item.menuId);
     if (!menu) return total;
     return total + menu.price * item.quantity;
@@ -449,17 +505,23 @@ function getOrderTotalPrice(order) {
 }
 
 function getOrderSummaryText(order) {
-  const firstMenu = getMenuById(order.items[0].menuId);
+  const items = Array.isArray(order?.items) ? order.items : [];
+  if (!items.length) {
+    return "주문 항목 없음";
+  }
+
+  const firstMenu = getMenuById(items[0].menuId);
   const firstName = firstMenu ? firstMenu.name : "알 수 없는 메뉴";
-  if (order.items.length > 1) {
-    return `${firstName} 외 ${order.items.length - 1}건`;
+  if (items.length > 1) {
+    return `${firstName} 외 ${items.length - 1}건`;
   }
   return firstName;
 }
 
 function updateOrderStatus(orderId, status) {
   const orders = getOrders();
-  const index = orders.findIndex((order) => order.id === orderId);
+  const targetId = String(orderId ?? "");
+  const index = orders.findIndex((order) => String(order.id ?? "") === targetId);
   if (index === -1) return null;
 
   orders[index] = { ...orders[index], status };

@@ -58,7 +58,7 @@ function renderStatusActions(order) {
 }
 
 function renderEdit(order) {
-  backLink.href = `./detail.html?id=${encodeURIComponent(order.id)}`;
+  backLink.href = `/admin/orders/detail?id=${encodeURIComponent(order.id)}`;
   const statusMeta = getStatusMeta(order.status);
 
   content.innerHTML = `

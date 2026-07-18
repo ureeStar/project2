@@ -1,5 +1,24 @@
 let currentOrder = null;
 
+function loadScriptOnce(src) {
+  if ([...document.scripts].some((script) => script.src.includes(src))) return;
+
+  const script = document.createElement("script");
+  script.src = `${src}?v=routefix-20260718`;
+  document.body.appendChild(script);
+}
+
+function recoverMisroutedOrderPage() {
+  const path = window.location.pathname;
+
+  if (path.includes("/admin/orders/detail") && document.getElementById("content")) {
+    loadScriptOnce("/admin/orders/detail.js");
+    return true;
+  }
+
+  return false;
+}
+
 function getDisplayStatusMeta(status) {
   const map = {
     주문접수: {
@@ -64,6 +83,11 @@ function renderProgressSteps(activeStepIndex) {
 }
 
 function init() {
+  if (!document.getElementById("orderDetail")) {
+    recoverMisroutedOrderPage();
+    return;
+  }
+
   initializeSharedCustomerUI();
   const params = new URLSearchParams(window.location.search);
   const orderId = params.get("id");
@@ -78,16 +102,26 @@ function getAccessibleOrder(orderId) {
     return null;
   }
 
+  const order = getOrderById(orderId);
+  if (!order) {
+    return null;
+  }
+
+  if (!order.userId) {
+    return order;
+  }
+
   const user = getCurrentUser();
   if (!user) {
     return null;
   }
 
-  return getOrdersByUserId(user.id).find((order) => order.id === orderId) || null;
+  return String(order.userId) === String(user.id) ? order : null;
 }
 
 function renderOrderDetail() {
   const detailEl = document.getElementById("orderDetail");
+  if (!detailEl) return;
 
   if (!currentOrder) {
     detailEl.innerHTML = '<p class="not-found">주문을 찾을 수 없습니다.</p>';

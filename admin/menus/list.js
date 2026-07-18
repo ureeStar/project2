@@ -93,9 +93,9 @@ function renderCardList(menus) {
           </div>
 
           <div class="menu-card-footer">
-            <a class="secondary-link" href="./detail.html?id=${encodeURIComponent(menu.id)}">상세 보기</a>
+            <a class="secondary-link" href="/admin/menus/detail?id=${encodeURIComponent(menu.id)}">상세 보기</a>
             <div class="action-group">
-              <a class="action-button" href="./edit.html?id=${encodeURIComponent(menu.id)}">수정</a>
+              <a class="action-button" href="/admin/menus/edit?id=${encodeURIComponent(menu.id)}">수정</a>
               <button class="action-button" type="button" data-action="toggle" data-id="${menu.id}">
                 ${menu.soldOut ? "판매 재개" : "품절 처리"}
               </button>
@@ -142,8 +142,8 @@ function renderTableList(menus) {
           <td data-label="이미지">${menu.image || "미등록"}</td>
           <td data-label="작업">
             <div class="table-action-group">
-              <a class="action-button" href="./detail.html?id=${encodeURIComponent(menu.id)}">상세</a>
-              <a class="action-button" href="./edit.html?id=${encodeURIComponent(menu.id)}">수정</a>
+              <a class="action-button" href="/admin/menus/detail?id=${encodeURIComponent(menu.id)}">상세</a>
+              <a class="action-button" href="/admin/menus/edit?id=${encodeURIComponent(menu.id)}">수정</a>
               <button class="action-button" type="button" data-action="toggle" data-id="${menu.id}">
                 ${menu.soldOut ? "재개" : "품절"}
               </button>
