@@ -12,7 +12,7 @@ function recoverMisroutedOrderPage() {
   const path = window.location.pathname;
 
   if (path.includes("/admin/orders/detail") && document.getElementById("content")) {
-    loadScriptOnce("/admin/orders/detail.js");
+    loadScriptOnce("./detail.js");
     return true;
   }
 

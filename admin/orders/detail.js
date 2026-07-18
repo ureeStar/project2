@@ -15,7 +15,7 @@ function recoverMisroutedAdminOrderPage() {
   const path = window.location.pathname;
 
   if (path.includes("/orders/detail") && !path.includes("/admin/") && document.getElementById("orderDetail")) {
-    loadScriptOnce("/orders/detail.js");
+    loadScriptOnce("./detail.js");
     return true;
   }
 
