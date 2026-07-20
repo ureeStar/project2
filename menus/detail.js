@@ -21,6 +21,20 @@ const CATEGORY_LABELS = {
 let currentMenu = null;
 let quantity = 1;
 
+function getMenuIdFromRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const queryId = params.get("id");
+  if (queryId) {
+    return queryId;
+  }
+
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  const detailIndex = segments.findIndex((segment) => segment === "detail" || segment === "detail.html");
+  const routeId = detailIndex !== -1 ? segments[detailIndex + 1] : null;
+
+  return routeId ? decodeURIComponent(routeId) : null;
+}
+
 function escapeHTML(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -135,8 +149,7 @@ function getSelectedCartOptions() {
 
 function init() {
   initializeSharedCustomerUI();
-  const params = new URLSearchParams(window.location.search);
-  const menuId = params.get("id");
+  const menuId = getMenuIdFromRoute();
   currentMenu = menuId ? getMenuById(menuId) : null;
   quantity = 1;
 

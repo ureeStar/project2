@@ -1,7 +1,21 @@
 const content = document.getElementById("content");
 const editLink = document.getElementById("editLink");
-const params = new URLSearchParams(window.location.search);
-const orderId = params.get("id");
+
+function getOrderIdFromRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const queryId = params.get("id");
+  if (queryId) {
+    return queryId;
+  }
+
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  const detailIndex = segments.findIndex((segment) => segment === "detail" || segment === "detail.html");
+  const routeId = detailIndex !== -1 ? segments[detailIndex + 1] : null;
+
+  return routeId ? decodeURIComponent(routeId) : null;
+}
+
+const orderId = getOrderIdFromRoute();
 
 function loadScriptOnce(src) {
   if ([...document.scripts].some((script) => script.src.includes(src))) return;

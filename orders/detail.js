@@ -1,5 +1,19 @@
 let currentOrder = null;
 
+function getOrderIdFromRoute() {
+  const params = new URLSearchParams(window.location.search);
+  const queryId = params.get("id");
+  if (queryId) {
+    return queryId;
+  }
+
+  const segments = window.location.pathname.split("/").filter(Boolean);
+  const detailIndex = segments.findIndex((segment) => segment === "detail" || segment === "detail.html");
+  const routeId = detailIndex !== -1 ? segments[detailIndex + 1] : null;
+
+  return routeId ? decodeURIComponent(routeId) : null;
+}
+
 function loadScriptOnce(src) {
   if ([...document.scripts].some((script) => script.src.includes(src))) return;
 
@@ -89,8 +103,7 @@ function init() {
   }
 
   initializeSharedCustomerUI();
-  const params = new URLSearchParams(window.location.search);
-  const orderId = params.get("id");
+  const orderId = getOrderIdFromRoute();
   currentOrder = getAccessibleOrder(orderId);
 
   renderOrderDetail();
