@@ -4,16 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>관리자 - 주문 상세</title>
-    <script>
-      (function () {
-        var path = window.location.pathname;
-        var normalized = path.replace(/\/(?:index|list|detail|edit|create)(?:\.html)?$/, "/");
-        if (normalized === path) {
-          normalized = path.endsWith("/") ? path : path + "/";
-        }
-        document.write('<base href="' + normalized + '">');
-      })();
-    </script>
+    <base href="/admin/orders/" />
     <link rel="stylesheet" href="../../css/variables.css?v=routefix-20260718" />
     <link rel="stylesheet" href="./detail.css?v=routefix-20260718" />
     <link rel="stylesheet" href="../layout.css?v=routefix-20260718" />
